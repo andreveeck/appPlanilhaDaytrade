@@ -1,0 +1,185 @@
+@import "tailwindcss";
+
+/*
+ * Tema do app: escuro por padrão (decisão da seção 11 do plano),
+ * com alternância para claro. Sem fontes externas: tudo offline.
+ */
+:root {
+  --surface: #f5f6f8;
+  --surface-2: #ffffff;
+  --surface-3: #eceef2;
+  --ink: #101418;
+  --ink-muted: #5b6570;
+  --line: #d7dbe2;
+  --brand: #2563eb;
+  --brand-ink: #ffffff;
+  --profit: #0f9d58;
+  --loss: #d93025;
+  --warn: #b45309;
+}
+
+.dark {
+  --surface: #0b0e12;
+  --surface-2: #12161c;
+  --surface-3: #1a1f27;
+  --ink: #e6eaf0;
+  --ink-muted: #8b95a3;
+  --line: #232a34;
+  --brand: #4f8cff;
+  --brand-ink: #08111f;
+  --profit: #22c55e;
+  --loss: #f87171;
+  --warn: #f59e0b;
+}
+
+@theme inline {
+  --color-surface: var(--surface);
+  --color-panel: var(--surface-2);
+  --color-sunken: var(--surface-3);
+  --color-ink: var(--ink);
+  --color-muted: var(--ink-muted);
+  --color-line: var(--line);
+  --color-brand: var(--brand);
+  --color-brand-ink: var(--brand-ink);
+  --color-profit: var(--profit);
+  --color-loss: var(--loss);
+  --color-warn: var(--warn);
+
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-mono: ui-monospace, "Cascadia Mono", "SF Mono", Menlo, Consolas, monospace;
+}
+
+html,
+body {
+  background: var(--surface);
+  color: var(--ink);
+}
+
+body {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Números sempre tabulares e alinhados à direita nas tabelas do app. */
+.num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.card {
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 0.6rem;
+  padding: 0.5rem 0.9rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  border: 1px solid var(--line);
+  background: var(--surface-3);
+  color: var(--ink);
+  cursor: pointer;
+  transition: filter 120ms ease;
+}
+.btn:hover {
+  filter: brightness(1.08);
+}
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.btn-primary {
+  background: var(--brand);
+  border-color: transparent;
+  color: var(--brand-ink);
+}
+.btn-ghost {
+  background: transparent;
+}
+.btn-danger {
+  background: var(--loss);
+  border-color: transparent;
+  color: #fff;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+.field label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.field input,
+.field select,
+.field textarea {
+  background: var(--surface-3);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  border-radius: 0.6rem;
+  padding: 0.5rem 0.65rem;
+  font-size: 0.9rem;
+  width: 100%;
+}
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  outline: 2px solid var(--brand);
+  outline-offset: 1px;
+}
+
+/* Campo com valor inválido: borda e rótulo na cor de prejuízo, com a
+   mensagem logo abaixo do próprio campo (além da faixa no topo do form). */
+.field.invalid label {
+  color: var(--loss);
+}
+.field.invalid input,
+.field.invalid select,
+.field.invalid textarea {
+  border-color: var(--loss);
+  background: color-mix(in srgb, var(--loss) 10%, var(--surface-3));
+}
+.field.invalid input:focus,
+.field.invalid select:focus,
+.field.invalid textarea:focus {
+  outline-color: var(--loss);
+}
+.field-error {
+  font-size: 0.7rem;
+  line-height: 1.35;
+  color: var(--loss);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+.table th {
+  text-align: left;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ink-muted);
+  padding: 0.5rem 0.6rem;
+  border-bottom: 1px solid var(--line);
+}
+.table td {
+  padding: 0.55rem 0.6rem;
+  border-bottom: 1px solid var(--line);
+}
+.table tbody tr:hover {
+  background: var(--surface-3);
+}
